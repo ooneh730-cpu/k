@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 | Portfolio</title>
+    <!-- 공통 스타일시트 연결 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 마우스에 반응하는 인터랙티브 배경 오브젝트 -->
+    <div class="bg-glow-container">
+        <div class="glow-ball glow-1"></div>
+        <div class="glow-ball glow-2"></div>
+    </div>
+
+    <!-- 상단 네비게이션 바 -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">KMRA.</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="works.html">Works</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 메인 히어로 섹션 -->
+    <main class="hero-container">
+        <div class="hero-content">
+            <!-- 프로필 이미지 -->
+            <div class="profile-wrapper">
+                <img src="kim-mirae.png" alt="김미래 프로필" class="profile-img">
+            </div>
+
+            <!-- 타이핑 애니메이션 텍스트 영역 -->
+            <div class="typing-container">
+                <h1 class="typing-text"></h1>
+                <span class="cursor">|</span>
+            </div>
+
+            <!-- 서브 스크립트 -->
+            <p class="hero-subtitle">AI 활용 마케터 김미래의 포트폴리오입니다.</p>
+        </div>
+    </main>
+
+    <!-- 인터랙티브 효과용 JS (타이핑 및 마우스 인터랙션) -->
+    <script>
+        // 1. 타이핑 효과 스크립트
+        const text = "데이터로 읽고, AI로 실행하는 하이브리드 인재, 김미래입니다.";
+        const typingText = document.querySelector(".typing-text");
+        let index = 0;
+
+        function type() {
+            if (index < text.length) {
+                typingText.textContent += text.charAt(index);
+                index++;
+                setTimeout(type, 100); // 타이핑 속도 조절
+            }
+        }
+
+        // 페이지 로드 후 타이핑 시작
+        document.addEventListener("DOMContentLoaded", type);
+
+        // 2. 마우스 이동에 반응하는 배경 효과
+        const glow1 = document.querySelector(".glow-1");
+        const glow2 = document.querySelector(".glow-2");
+
+        document.addEventListener("mousemove", (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+
+            // 마우스 위치에 따라 은은하게 이동 (부드러운 시차 효과)
+            glow1.style.transform = `translate(${x * 0.03}px, ${y * 0.03}px)`;
+            glow2.style.transform = `translate(${-x * 0.02}px, ${-y * 0.02}px)`;
+        });
+    </script>
+</body>
+</html>

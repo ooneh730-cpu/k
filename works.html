@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 | Works</title>
+    <!-- 공통 스타일시트 연결 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 마우스 반응형 인터랙티브 배경 오브젝트 -->
+    <div class="bg-glow-container">
+        <div class="glow-ball glow-1"></div>
+        <div class="glow-ball glow-2"></div>
+    </div>
+
+    <!-- 상단 네비게이션 바 -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">KMRA.</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="works.html" class="active">Works</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="page-container">
+        <section class="works-hero">
+            <h1 class="page-title">PROJECTS</h1>
+            <p class="page-subtitle">AI와 데이터를 활용하여 비즈니스 가치를 창출한 주요 프로젝트입니다.</p>
+        </section>
+
+        <!-- 프로젝트 카드 그리드 섹션 -->
+        <section class="projects-section">
+            <div class="projects-grid">
+
+                <!-- 프로젝트 카드 1: 마케팅 -->
+                <div class="project-card">
+                    <div class="card-tag">마케팅</div>
+                    <h3 class="card-title">AI를 활용한 개인화 타겟 광고 캠페인</h3>
+                    <p class="card-desc">고객 행동 데이터를 분석하고 AI 스크립트 생성을 도입하여 최적의 타겟 머신러닝 광고 캠페인을 집행했습니다.</p>
+                    <div class="card-impact">
+                        <span class="impact-label">핵심 성과</span>
+                        <span class="impact-value">클릭률 20% 상승</span>
+                    </div>
+                    <button type="button" class="card-btn modal-trigger" 
+                            data-title="AI를 활용한 개인화 타겟 광고 캠페인"
+                            data-tag="마케팅"
+                            data-impact="클릭률 20% 상승"
+                            data-desc="고객 행동 데이터 패턴을 분석하고 LLM을 활용해 자동 타겟 문구를 대량 생성했습니다. A/B 테스트 기법을 접목하여 기존 대비 최적의 전환 효율을 끌어냈으며, 정밀 타겟팅 기법을 적용하여 광고비 대 수입 비율(ROAS)을 극대화했습니다.">
+                        자세히 보기 →
+                    </button>
+                </div>
+
+                <!-- 프로젝트 카드 2: 자동화 -->
+                <div class="project-card">
+                    <div class="card-tag">자동화</div>
+                    <h3 class="card-title">파이썬 기반 보고서 자동 생성 봇 개발</h3>
+                    <p class="card-desc">반복적인 주간·월간 데이터 수집 및 문서 작성 과정을 automated 파이썬 스크립트로 자동화했습니다.</p>
+                    <div class="card-impact">
+                        <span class="impact-label">핵심 성과</span>
+                        <span class="impact-value">업무 시간 50% 단축</span>
+                    </div>
+                    <button type="button" class="card-btn modal-trigger" 
+                            data-title="파이썬 기반 보고서 자동 생성 봇 개발"
+                            data-tag="자동화"
+                            data-impact="업무 시간 50% 단축"
+                            data-desc="수기로 수집하고 통합하던 사내 주간·월간 시황 데이터 보고서 업무에 파이썬 자동화 봇을 도입했습니다. API 연동을 통해 실시간 데이터를 파싱하고 정제된 요약 리포트를 자동 전송함으로써 수작업으로 인한 실수를 없애고 업무 효율을 크게 향상시켰습니다.">
+                        자세히 보기 →
+                    </button>
+                </div>
+
+                <!-- 프로젝트 카드 3: 분석 -->
+                <div class="project-card">
+                    <div class="card-tag">분석</div>
+                    <h3 class="card-title">KOSPI 시황 데이터 시각화 대시보드 제작</h3>
+                    <p class="card-desc">실시간 주식 시장 트렌드와 거시경제 지표를 한눈에 파악할 수 있는 대시보드를 시각화하여 구축했습니다.</p>
+                    <div class="card-impact">
+                        <span class="impact-label">핵심 성과</span>
+                        <span class="impact-value">실시간 데이터 시각화</span>
+                    </div>
+                    <button type="button" class="card-btn modal-trigger" 
+                            data-title="KOSPI 시황 데이터 시각화 대시보드 제작"
+                            data-tag="분석"
+                            data-impact="실시간 데이터 시각화"
+                            data-desc="KOSPI 및 주요 증시 지표 관련 실시간 데이터를 한 화면에서 직관적으로 살펴볼 수 있는 시각화 대시보드를 구축했습니다. 인터랙티브 차트 기능을 반영해 의사결정권자들이 트렌드 변동을 실시간으로 직관 파악할 수 있도록 도왔습니다.">
+                        자세히 보기 →
+                    </button>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- 모달(Modal) 팝업 창 -->
+    <div id="project-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <button type="button" class="modal-close" aria-label="닫기">&times;</button>
+            <span id="modal-tag" class="card-tag">분류</span>
+            <h2 id="modal-title" class="modal-title">프로젝트 제목</h2>
+            <div id="modal-impact-container" class="card-impact">
+                <span class="impact-label">핵심 성과</span>
+                <span id="modal-impact" class="impact-value">성과 내용</span>
+            </div>
+            <p id="modal-desc" class="modal-desc">상세 설명이 들어가는 위치입니다.</p>
+        </div>
+    </div>
+
+    <!-- 인터랙티브 스크립트 -->
+    <script>
+        // 1. 마우스 위치 반응 배경 효과
+        const glow1 = document.querySelector(".glow-1");
+        const glow2 = document.querySelector(".glow-2");
+
+        document.addEventListener("mousemove", (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            glow1.style.transform = `translate(${x * 0.03}px, ${y * 0.03}px)`;
+            glow2.style.transform = `translate(${-x * 0.02}px, ${-y * 0.02}px)`;
+        });
+
+        // 2. 모달 팝업 제어 자바스크립트
+        document.addEventListener("DOMContentLoaded", () => {
+            const modal = document.getElementById('project-modal');
+            const closeModalBtn = document.querySelector('.modal-close');
+            const modalTriggers = document.querySelectorAll('.modal-trigger');
+
+            const modalTitle = document.getElementById('modal-title');
+            const modalTag = document.getElementById('modal-tag');
+            const modalImpact = document.getElementById('modal-impact');
+            const modalDesc = document.getElementById('modal-desc');
+
+            // 클릭 시 모달 켜기
+            modalTriggers.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    modalTitle.textContent = btn.getAttribute('data-title');
+                    modalTag.textContent = btn.getAttribute('data-tag');
+                    modalImpact.textContent = btn.getAttribute('data-impact');
+                    modalDesc.textContent = btn.getAttribute('data-desc');
+
+                    modal.style.display = 'flex';
+                    setTimeout(() => modal.classList.add('active'), 10);
+                });
+            });
+
+            // 닫기 함수
+            function closeModal() {
+                modal.classList.remove('active');
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                }, 300);
+            }
+
+            // 닫기 버튼 클릭
+            closeModalBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal();
+            });
+
+            // 모달 외부 클릭 시 닫기
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,542 @@
+/* ==========================================
+   1. 기본 설정 및 변수 정의
+   ========================================== */
+:root {
+    --bg-color: #0b0f0e;           /* 깊고 어두운 밤하늘 다크모드 */
+    --card-bg: #141a18;            /* 콘텐츠 카드용 약간 밝은 다크 */
+    --card-border: #232d28;        /* 카드 테두리 */
+    --text-primary: #e0e6e3;       /* 눈이 편안한 밝은 기본 글자색 */
+    --text-secondary: #9aa5a0;     /* 보조 글자색 */
+    --accent-olive: #8a9a5b;       /* 메인 포인트 올리브 그린 */
+    --accent-olive-glow: rgba(138, 154, 91, 0.4); /* 올리브 빛나는 효과 */
+    --font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ==========================================
+   2. 마우스 반응형 인터랙티브 배경 오브젝트
+   ========================================== */
+.bg-glow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.glow-ball {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.25;
+    transition: transform 0.2s ease-out;
+}
+
+.glow-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--accent-olive);
+    top: 15%;
+    left: 20%;
+}
+
+.glow-2 {
+    width: 350px;
+    height: 350px;
+    background: #4a5d3f;
+    bottom: 15%;
+    right: 20%;
+}
+
+/* ==========================================
+   3. 상단 네비게이션 바
+   ========================================== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: center;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    background: rgba(11, 15, 14, 0.85);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.navbar {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent-olive);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 5px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent-olive);
+}
+
+.nav-links a.active {
+    color: var(--text-primary);
+}
+
+.nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent-olive);
+    box-shadow: 0 0 8px var(--accent-olive-glow);
+    border-radius: 2px;
+}
+
+/* ==========================================
+   4. 메인 히어로 섹션 (index.html)
+   ========================================== */
+.hero-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 0 1.5rem;
+    text-align: center;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    max-width: 800px;
+}
+
+.profile-wrapper {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(135deg, var(--accent-olive), rgba(255, 255, 255, 0.1));
+    box-shadow: 0 0 25px var(--accent-olive-glow);
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.typing-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+}
+
+.typing-text {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.4;
+    word-break: keep-all;
+}
+
+.cursor {
+    font-size: 1.8rem;
+    color: var(--accent-olive);
+    margin-left: 4px;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   5. 서브페이지 공통 레이아웃
+   ========================================== */
+.page-container {
+    width: 100%;
+    max-width: 1000px;
+    padding: 120px 1.5rem 80px;
+}
+
+.page-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--accent-olive);
+    margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+}
+
+/* ==========================================
+   6. About 페이지 (스킬 바 애니메이션 & 타임라인)
+   ========================================== */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.action-btn {
+    background: transparent;
+    border: 1px solid var(--accent-olive);
+    color: var(--accent-olive);
+    padding: 0.6rem 1.2rem;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+    background: var(--accent-olive);
+    color: #0b0f0e;
+    box-shadow: 0 0 15px var(--accent-olive-glow);
+}
+
+.skills-container {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.skill-bar-bg {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* 핵심: 초기 width 0% + 부드러운 애니메이션 transition */
+.skill-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #6b7a42, var(--accent-olive));
+    border-radius: 5px;
+    transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 0 10px var(--accent-olive-glow);
+}
+
+/* 타임라인 로드맵 */
+.roadmap-section h2 {
+    margin-bottom: 2rem;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+    border-left: 2px solid var(--card-border);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -2.45rem;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-olive);
+    box-shadow: 0 0 10px var(--accent-olive-glow);
+}
+
+.timeline-date {
+    font-size: 0.9rem;
+    color: var(--accent-olive);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.timeline-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+}
+
+.timeline-content p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* ==========================================
+   7. Works 페이지 (프로젝트 카드 & 호버 효과)
+   ========================================== */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.35s ease;
+}
+
+/* 카드 호버 인터랙션: 살짝 뜨고 올리브 글로우 들어옴 */
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-olive);
+    box-shadow: 0 12px 30px rgba(138, 154, 91, 0.2);
+}
+
+.card-tag {
+    align-self: flex-start;
+    background: rgba(138, 154, 91, 0.15);
+    color: var(--accent-olive);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+.card-desc {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.card-impact {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--accent-olive);
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.impact-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.impact-value {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent-olive);
+}
+
+.card-btn {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.card-btn:hover {
+    color: var(--accent-olive);
+}
+
+/* ==========================================
+   8. 반응형 레이아웃 (모바일/태블릿)
+   ========================================== */
+@media (max-width: 900px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 1.2rem 1.5rem;
+    }
+
+    .page-title {
+        font-size: 2rem;
+    }
+
+    .profile-wrapper {
+        width: 140px;
+        height: 140px;
+    }
+
+    .typing-text {
+        font-size: 1.3rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+    }
+}
+/* ==========================================
+   자세히 보기 버튼 박스 지우기 & 모달 확실히 숨기기
+   ========================================== */
+
+/* 버튼의 흰색 바탕, 테두리, 기본 모양 완벽 제거 */
+button.card-btn.modal-trigger {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    color: var(--accent-olive) !important;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0 !important;
+    margin-top: 0.8rem;
+    text-align: left;
+    display: inline-block;
+}
+
+button.card-btn.modal-trigger:hover {
+    color: var(--text-primary) !important;
+}
+
+/* ==========================================
+   9. 자세히 보기 버튼 & 모달 팝업 스타일 (클릭 최적화)
+   ========================================== */
+
+/* 버튼 영역 및 클릭 이벤트 반응 보장 */
+button.card-btn.modal-trigger {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    color: var(--accent-olive) !important;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer !important;
+    padding: 0.5rem 0 !important;
+    margin-top: 0.5rem;
+    text-align: left;
+    display: inline-block;
+    position: relative;
+    z-index: 10; /* 마우스 클릭을 최우선으로 받도록 설정 */
+    pointer-events: auto !important;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+button.card-btn.modal-trigger:hover {
+    color: var(--text-primary) !important;
+    transform: translateX(4px); /* 마우스를 올리면 살짝 움직임 */
+}
+
+/* 모달 오버레이 */
+.modal-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: rgba(0, 0, 0, 0.8) !important;
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    z-index: 99999 !important;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1 !important;
+}
+
+/* 모달 창 내부 */
+.modal-content {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--accent-olive) !important;
+    border-radius: 20px;
+    padding: 2.5rem;
+    width: 90%;
+    max-width: 550px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 25px var(--accent-olive-glow);
+}
